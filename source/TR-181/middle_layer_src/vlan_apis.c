@@ -78,6 +78,7 @@ static ANSC_STATUS Vlan_GetTaggedVlanInterfaceStatus(const char *iface, vlan_lin
     int sfd;
     int flag = FALSE;
     struct ifreq intf;
+       CcspTraceError(("%s - %d : ARUNLOG\n", __FUNCTION__, __LINE__));
 
     if(iface == NULL)
     {
