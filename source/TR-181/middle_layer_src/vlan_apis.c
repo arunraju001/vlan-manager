@@ -78,6 +78,7 @@ static ANSC_STATUS Vlan_GetTaggedVlanInterfaceStatus(const char *iface, vlan_lin
     int sfd;
     int flag = FALSE;
     struct ifreq intf;
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
 
     if(iface == NULL)
     {
@@ -122,6 +123,7 @@ void get_uptime(long *uptime)
 #if !defined(VLAN_MANAGER_HAL_ENABLED)
 static ANSC_STATUS Vlan_DeleteInterface(PDML_VLAN p_Vlan)
 {
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
      if (NULL == p_Vlan)
      {
           CcspTraceError(("Error: Invalid arguement \n"));
@@ -155,6 +157,7 @@ static ANSC_STATUS Vlan_DeleteInterface(PDML_VLAN p_Vlan)
 ANSC_STATUS Vlan_Init( void )
 {
     ANSC_STATUS  returnStatus = ANSC_STATUS_SUCCESS;
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
 
 #if defined(VLAN_MANAGER_HAL_ENABLED)
     returnStatus = vlan_eth_hal_init();
@@ -195,6 +198,7 @@ Vlan_GetStatus
     ANSC_STATUS returnStatus = ANSC_STATUS_SUCCESS;
     vlan_link_status_e status;
 
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
     if ( pEntry != NULL )
     {
         if (ANSC_STATUS_SUCCESS != Vlan_GetTaggedVlanInterfaceStatus(pEntry->Name, &status))
@@ -215,6 +219,7 @@ static ANSC_STATUS Vlan_SetEthLink(PDML_VLAN pEntry, BOOL enable, BOOL PriTag)
     INT iEthLinkInstance = -1;
     INT EthLinkInstance = -1;
     ANSC_HANDLE pNewEntry = NULL;
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
 
 
     if (NULL == pEntry)
@@ -299,6 +304,7 @@ static int get_wan_interface_name(char *wan_if)
     int ret = 0;
     char wan_ifname[BUFLEN_64] = {0};
 
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
     if (sysevent_get(sysevent_fd, sysevent_token, SYSEVENT_WAN_IFACE_NAME,  wan_ifname, sizeof(wan_ifname)) == 0)
     {
         strcpy(wan_if, wan_ifname);
@@ -349,6 +355,7 @@ void * Vlan_Disable(void *Arg)
 {
     int ret;
     vlan_link_status_e status;
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
 
     PDML_VLAN pEntry = (PDML_VLAN)Arg;
     if ( NULL == pEntry )
@@ -417,6 +424,7 @@ static ANSC_STATUS Vlan_GetEthLinkMacOffSet(PDML_VLAN pEntry, int* pOffSet)
     INT iEthLinkInstance = -1;
     INT EthLinkInstance = -1;
     ANSC_HANDLE pNewEntry = NULL;
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
 
 
     if (NULL == pEntry)
@@ -464,6 +472,7 @@ static ANSC_STATUS Vlan_SetMacAddr( PDML_VLAN pEntry )
     int i, j = 0;
     int add = 0;
 
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
 
     if(NULL == pEntry)
     {
@@ -534,6 +543,7 @@ static ANSC_STATUS Vlan_CreateTaggedInterface(PDML_VLAN pEntry)
     ANSC_STATUS returnStatus = ANSC_STATUS_SUCCESS;
     vlan_configuration_t VlanCfg;
 
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
     if (pEntry == NULL)
     {
         CcspTraceError(("%s-%d: Failed to Create Tagged Vlan Interface\n", __FUNCTION__, __LINE__));
@@ -570,6 +580,7 @@ static ANSC_STATUS Vlan_CreateTaggedInterface(PDML_VLAN pEntry)
 {
     ANSC_STATUS returnStatus = ANSC_STATUS_SUCCESS;
 
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
     if (pEntry == NULL)
     {
         CcspTraceError(("%s-%d: Failed to Create Tagged Vlan Interface\n", __FUNCTION__, __LINE__));
@@ -595,6 +606,7 @@ void * Vlan_Enable(void *Arg)
     ANSC_STATUS returnStatus  = ANSC_STATUS_SUCCESS;
     vlan_link_status_e status;
     INT iIterator = 0;
+        CcspTraceError(("%s -ARUN-VLANLOG \n", __FUNCTION__));
 
     PDML_VLAN pEntry = (PDML_VLAN)Arg;
     if ( NULL == pEntry )
