@@ -207,6 +207,8 @@ BackEndManagerInitialize
         return ANSC_STATUS_FAILURE;
     }
     AnscTraceInfo(("  VlanCreate done!\n"));
+    AnscTraceInfo(("  VlanCreate done! ARUN:Picking the changes\n"));
+    AnscTraceError(("  VlanCreate done! ARUN:Errolog\n"));
 
     pMyObject->hEth = NULL;
     pMyObject->hEth = (ANSC_HANDLE)EthernetCreate();
